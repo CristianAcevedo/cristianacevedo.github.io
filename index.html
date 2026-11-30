@@ -4,105 +4,233 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio profesional de Cristian Acevedo. Tecnología, análisis de datos y Business Intelligence.">
+
+  <meta name="description" content="Cristian Acevedo - IT Engineer focused on Data Analytics, Business Intelligence and Machine Learning.">
+  <meta name="theme-color" content="#080d18">
+
   <title>Cristian Acevedo | Data & Technology</title>
 
+  <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
+    /* ========================================
+       01. GLOBAL DESIGN
+    ======================================== */
+
     :root {
       --bg: #080d18;
       --surface: #101a2b;
-      --surface2: #14223a;
+      --surface-light: #14223a;
+
       --text: #edf3ff;
       --muted: #9aabc4;
+
       --blue: #4d9cff;
       --cyan: #52d5e8;
-      --border: rgba(151, 180, 220, .15);
+
+      --border: rgba(151, 180, 220, .14);
+
+      --container: 1120px;
+      --header-height: 76px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 95px;
+    }
 
     body {
       background: var(--bg);
       color: var(--text);
       font-family: 'DM Sans', sans-serif;
       line-height: 1.7;
+      overflow-x: hidden;
     }
 
-    a { color: inherit; text-decoration: none; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-    .container { width: min(1100px, 90%); margin: auto; }
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(var(--container), 90%);
+      margin: auto;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    /* ========================================
+       02. SCROLL PROGRESS
+    ======================================== */
+
+    .scroll-progress {
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+    }
+
+    /* ========================================
+       03. HEADER / NAVIGATION
+    ======================================== */
 
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: rgba(8,13,24,.88);
-      backdrop-filter: blur(14px);
+      z-index: 100;
+
+      background: rgba(8, 13, 24, .88);
+      backdrop-filter: blur(16px);
+
       border-bottom: 1px solid var(--border);
     }
 
     nav {
-      min-height: 76px;
+      min-height: var(--header-height);
+
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 25px;
     }
 
     .logo {
       font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: -.7px;
-      font-size: 19px;
+      letter-spacing: -1px;
+      white-space: nowrap;
     }
 
-    .logo span { color: var(--blue); }
+    .logo span {
+      color: var(--blue);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
 
     .nav-links {
       display: flex;
       align-items: center;
       gap: 25px;
-      font-size: 13px;
-      color: var(--muted);
     }
 
-    .nav-links a:hover { color: var(--cyan); }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 13px;
+      transition: color .25s ease;
+    }
 
-    button, .button {
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--cyan);
+    }
+
+    .language-button {
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 9px 14px;
       background: var(--surface);
       color: var(--text);
+
+      border-radius: 8px;
+      padding: 7px 12px;
+
       cursor: pointer;
-      font: inherit;
-      font-size: 13px;
+      font-size: 12px;
+      font-weight: 600;
+
+      transition: .25s ease;
     }
 
-    button:hover, .button:hover {
+    .language-button:hover {
       border-color: var(--blue);
+      color: var(--cyan);
     }
+
+    .menu-button {
+      display: none;
+
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+
+      width: 42px;
+      height: 40px;
+
+      color: var(--text);
+      font-size: 21px;
+      cursor: pointer;
+    }
+
+    /* ========================================
+       04. HERO SECTION
+    ======================================== */
 
     .hero {
-      min-height: 570px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 90px 0;
+      min-height: 640px;
+
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+
+      align-items: center;
+      gap: 55px;
+
+      padding: 100px 0 90px;
+
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+
+      position: absolute;
+      z-index: -1;
+
+      width: 480px;
+      height: 480px;
+
+      top: 5%;
+      left: -15%;
+
+      background: radial-gradient(
+        circle,
+        rgba(45, 112, 210, .12),
+        transparent 70%
+      );
+
+      pointer-events: none;
     }
 
     .eyebrow {
       color: var(--cyan);
-      text-transform: uppercase;
+
       font-size: 12px;
-      letter-spacing: 2px;
       font-weight: 700;
+
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+
       margin-bottom: 22px;
     }
 
@@ -111,54 +239,340 @@
       line-height: 1.2;
     }
 
-    h1 {
-      font-size: clamp(42px, 7vw, 76px);
+    .hero h1 {
+      font-size: clamp(43px, 6vw, 72px);
       letter-spacing: -3px;
-      max-width: 850px;
+      font-weight: 700;
     }
 
     .gradient {
-      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      background: linear-gradient(
+        100deg,
+        #65a9ff,
+        #52d5e8
+      );
+
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
-    .hero p {
-      max-width: 650px;
+    .hero-description {
+      max-width: 620px;
+
       color: var(--muted);
-      margin: 25px 0;
-      font-size: 17px;
+      font-size: 16px;
+
+      margin: 25px 0 30px;
     }
 
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
 
-    .primary {
-      background: linear-gradient(100deg, #347fe9, #278eaf);
-      border: 0;
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+
+      padding: 12px 19px;
+
+      border-radius: 9px;
+      border: 1px solid var(--border);
+
+      background: var(--surface);
+      color: var(--text);
+
+      font-size: 13px;
+      font-weight: 600;
+
+      cursor: pointer;
+
+      transition:
+        transform .25s ease,
+        border-color .25s ease,
+        background .25s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue);
+    }
+
+    .button-primary {
+      background: linear-gradient(110deg, #347fe9, #278eaf);
+      border: none;
+      color: white;
+    }
+
+    .button-primary:hover {
+      background: linear-gradient(110deg, #438df4, #31a1c1);
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+
+      margin-top: 30px;
+    }
+
+    .tag {
+      color: #b5d7ff;
+
+      background: rgba(77, 156, 255, .08);
+      border: 1px solid rgba(77, 156, 255, .18);
+
+      border-radius: 6px;
+      padding: 5px 10px;
+
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    /* ========================================
+       05. HERO DATA VISUALIZATION
+    ======================================== */
+
+    .hero-visual {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      margin: auto;
+    }
+
+    .visual-card {
+      position: relative;
+
+      background: linear-gradient(
+        145deg,
+        #14223a,
+        #0d1728
+      );
+
+      border: 1px solid rgba(110, 160, 220, .2);
+      border-radius: 18px;
+
+      padding: 25px;
+
+      box-shadow: 0 25px 70px rgba(0, 0, 0, .25);
+    }
+
+    .visual-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      margin-bottom: 25px;
+    }
+
+    .visual-title {
+      font-size: 13px;
       font-weight: 600;
     }
 
-    section { padding: 75px 0; scroll-margin-top: 75px; }
+    .visual-status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+
+      color: var(--cyan);
+      font-size: 10px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px rgba(82, 213, 232, .5);
+    }
+
+    .visual-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+
+      margin-bottom: 24px;
+    }
+
+    .metric {
+      background: rgba(255, 255, 255, .035);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+
+      padding: 13px;
+    }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: 10px;
+      margin-bottom: 5px;
+    }
+
+    .metric-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 21px;
+      font-weight: 600;
+    }
+
+    .metric-value small {
+      color: var(--cyan);
+      font-size: 10px;
+    }
+
+    .chart-heading {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .chart {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .chart-grid {
+      stroke: rgba(160, 185, 220, .13);
+      stroke-width: 1;
+      stroke-dasharray: 4 5;
+    }
+
+    .chart-area {
+      fill: url(#chartGradient);
+    }
+
+    .chart-line {
+      fill: none;
+      stroke: #59b5ed;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .chart-point {
+      fill: #65d5e8;
+      stroke: #14223a;
+      stroke-width: 3;
+    }
+
+    .chart-label {
+      fill: #8195b1;
+      font-size: 9px;
+    }
+
+    .visual-footer {
+      display: flex;
+      justify-content: space-between;
+
+      color: var(--muted);
+      font-size: 10px;
+
+      margin-top: 12px;
+    }
+
+    .floating-label {
+      position: absolute;
+
+      background: #14243b;
+      border: 1px solid rgba(77, 156, 255, .3);
+
+      border-radius: 9px;
+      padding: 10px 14px;
+
+      font-size: 11px;
+      color: #c8e1ff;
+
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+    }
+
+    .floating-label.top {
+      top: -22px;
+      right: -18px;
+    }
+
+    .floating-label.bottom {
+      bottom: -20px;
+      left: -20px;
+    }
+
+    /* ========================================
+       06. SECTIONS
+    ======================================== */
+
+    section.content-section {
+      padding: 85px 0;
+      border-top: 1px solid rgba(151, 180, 220, .07);
+    }
 
     .section-label {
       color: var(--cyan);
-      font-size: 12px;
+
+      font-size: 11px;
+      font-weight: 700;
+
       letter-spacing: 2px;
       text-transform: uppercase;
-      margin-bottom: 10px;
+
+      margin-bottom: 12px;
     }
 
     .section-title {
       font-size: clamp(29px, 4vw, 40px);
+      letter-spacing: -1.2px;
+
       margin-bottom: 20px;
     }
 
-    .intro {
+    .section-description {
       color: var(--muted);
-      max-width: 720px;
-      margin-bottom: 32px;
+      max-width: 760px;
+
+      font-size: 15px;
+      margin-bottom: 35px;
     }
+
+    /* ========================================
+       07. ABOUT
+    ======================================== */
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 45px;
+      align-items: start;
+    }
+
+    .about-text {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .about-highlight {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+
+      padding: 24px;
+    }
+
+    .about-highlight h3 {
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    .about-highlight p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* ========================================
+       08. SKILLS
+    ======================================== */
 
     .grid {
       display: grid;
@@ -169,375 +583,1279 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 15px;
+      border-radius: 14px;
+
       padding: 25px;
-      transition: .2s ease;
+
+      transition:
+        transform .25s ease,
+        border-color .25s ease,
+        background .25s ease;
     }
 
     .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(77,156,255,.55);
+      transform: translateY(-5px);
+      border-color: rgba(77, 156, 255, .45);
+      background: var(--surface-light);
     }
 
-    .card h3 { font-size: 19px; margin-bottom: 12px; }
+    .card-icon {
+      color: var(--cyan);
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
 
-    .card p { color: var(--muted); font-size: 14px; }
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
 
-    .tags {
+    .card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* ========================================
+       09. PROJECTS
+    ======================================== */
+
+    .project-card {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 18px;
-    }
-
-    .tag {
-      color: #a9d1ff;
-      background: rgba(77,156,255,.1);
-      border: 1px solid rgba(77,156,255,.2);
-      border-radius: 6px;
-      padding: 4px 9px;
-      font-size: 11px;
+      flex-direction: column;
+      min-height: 270px;
     }
 
     .project-number {
       color: var(--cyan);
-      font-size: 12px;
-      margin-bottom: 16px;
-      letter-spacing: 1px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+
+      margin-bottom: 17px;
+    }
+
+    .project-card h3 {
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .project-card .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+
+      margin-top: 18px;
+    }
+
+    .project-card .tag {
+      font-size: 10px;
     }
 
     .project-link {
       display: inline-block;
+      margin-top: auto;
+      padding-top: 20px;
+
       color: var(--cyan);
-      font-size: 13px;
-      margin-top: 20px;
+      font-size: 12px;
+      font-weight: 600;
     }
+
+    .project-link:hover {
+      color: white;
+    }
+
+    /* ========================================
+       10. EXPERIENCE
+    ======================================== */
 
     .timeline {
-      border-left: 1px solid var(--border);
-      padding-left: 25px;
+      border-left: 1px solid rgba(77, 156, 255, .35);
+      padding-left: 28px;
+
       display: grid;
-      gap: 28px;
+      gap: 35px;
     }
 
-    .timeline-item { position: relative; }
+    .timeline-item {
+      position: relative;
+    }
 
     .timeline-item::before {
       content: "";
+
       position: absolute;
-      width: 9px;
-      height: 9px;
+      left: -34px;
+      top: 7px;
+
+      width: 10px;
+      height: 10px;
+
       border-radius: 50%;
       background: var(--blue);
-      left: -30px;
-      top: 9px;
+
+      box-shadow: 0 0 12px rgba(77, 156, 255, .45);
     }
 
-    .timeline-item p { color: var(--muted); font-size: 14px; }
+    .timeline-item h3 {
+      font-size: 17px;
+      margin-bottom: 9px;
+    }
 
-    .contact {
-      background: linear-gradient(120deg, #101d34, #10263b);
+    .timeline-item p {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 700px;
+    }
+
+    /* ========================================
+       11. CONTACT
+    ======================================== */
+
+    .contact-box {
+      background: linear-gradient(
+        120deg,
+        #111e34,
+        #10263b
+      );
+
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 38px;
+      border-radius: 17px;
+
+      padding: 42px;
     }
+
+    .contact-box .section-description {
+      margin-bottom: 25px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ========================================
+       12. FOOTER
+    ======================================== */
 
     footer {
-      padding: 30px 0;
       border-top: 1px solid var(--border);
+      padding: 28px 0;
+
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* ========================================
+       13. REVEAL ANIMATIONS
+    ======================================== */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+
+      transition:
+        opacity .65s ease,
+        transform .65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: .10s; }
+    .delay-2 { transition-delay: .20s; }
+    .delay-3 { transition-delay: .30s; }
+
+    /* ========================================
+       14. RESPONSIVE DESIGN
+    ======================================== */
+
+    @media (max-width: 900px) {
+
+      .hero {
+        gap: 35px;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero h1 {
+        font-size: clamp(40px, 6vw, 58px);
+      }
+
+      .floating-label.top {
+        right: -5px;
+      }
+
+      .floating-label.bottom {
+        left: -5px;
+      }
     }
 
     @media (max-width: 720px) {
-      .nav-links { display: none; }
-      .grid { grid-template-columns: 1fr; }
-      .hero { min-height: 500px; }
-      h1 { letter-spacing: -1.5px; }
-      section { padding: 55px 0; }
-      .contact { padding: 25px; }
+
+      :root {
+        --header-height: 68px;
+      }
+
+      .nav-right {
+        gap: 10px;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 0;
+
+        background: #0d1728;
+        border-bottom: 1px solid var(--border);
+
+        padding: 12px 5%;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(151, 180, 220, .07);
+      }
+
+      .hero {
+        min-height: auto;
+
+        grid-template-columns: 1fr;
+        gap: 65px;
+
+        padding: 85px 0 75px;
+      }
+
+      .hero h1 {
+        font-size: clamp(42px, 10vw, 62px);
+        letter-spacing: -2px;
+      }
+
+      .hero-description {
+        font-size: 14px;
+      }
+
+      .hero-visual {
+        max-width: 420px;
+      }
+
+      section.content-section {
+        padding: 65px 0;
+      }
+
+      .about-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-box {
+        padding: 28px 22px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        gap: 8px;
+      }
     }
+
+    @media (max-width: 380px) {
+
+      .container {
+        width: 92%;
+      }
+
+      .hero h1 {
+        font-size: 39px;
+      }
+
+      .visual-card {
+        padding: 17px;
+      }
+
+      .metric-value {
+        font-size: 18px;
+      }
+    }
+
+    /* ========================================
+       15. ACCESSIBILITY
+    ======================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 4px;
+    }
+
   </style>
 </head>
 
 <body>
 
-<header>
-  <div class="container">
-    <nav>
-      <a class="logo" href="#home">CRISTIAN<span>.</span></a>
+  <div class="scroll-progress" id="scrollProgress"></div>
 
-      <div class="nav-links">
-        <a href="#about" data-i18n="navAbout">Sobre mí</a>
-        <a href="#skills" data-i18n="navSkills">Habilidades</a>
-        <a href="#projects" data-i18n="navProjects">Proyectos</a>
-        <a href="#experience" data-i18n="navExperience">Experiencia</a>
-        <a href="#contact" data-i18n="navContact">Contacto</a>
-      </div>
+  <!-- ======================================
+       HEADER
+  ======================================= -->
 
-      <button id="languageToggle" aria-label="Change language">EN</button>
-    </nav>
-  </div>
-</header>
+  <header>
+    <div class="container">
 
-<main>
-  <div class="container">
+      <nav aria-label="Main navigation">
 
-    <section class="hero" id="home">
-      <div class="eyebrow" data-i18n="eyebrow">
-        DATA · TECHNOLOGY · ANALYTICS
-      </div>
+        <a class="logo" href="#home">
+          CRISTIAN<span>.</span>
+        </a>
 
-      <h1>
-        <span data-i18n="heroLine1">Transformando datos en</span>
-        <span class="gradient" data-i18n="heroLine2">información valiosa.</span>
-      </h1>
+        <div class="nav-right">
 
-      <p data-i18n="heroDescription">
-        Soy Cristian Acevedo, Ingeniero en Informática con experiencia
-        en tecnología, sistemas y manejo de datos. Actualmente enfocado
-        en Data Analytics y Business Intelligence.
-      </p>
-
-      <div class="actions">
-        <a href="#projects" class="button primary" data-i18n="viewProjects">Ver proyectos</a>
-        <a href="#contact" class="button" data-i18n="contactMe">Contactar</a>
-      </div>
-
-      <div class="tags">
-        <span class="tag">SQL</span>
-        <span class="tag">Python</span>
-        <span class="tag">Data Analysis</span>
-        <span class="tag">Machine Learning</span>
-        <span class="tag">Business Intelligence</span>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="section-label">01 / ABOUT</div>
-      <h2 class="section-title" data-i18n="aboutTitle">Sobre mí</h2>
-      <p class="intro" data-i18n="aboutDescription">
-        Ingeniero en Informática con más de 10 años de experiencia
-        en TI, sistemas y manejo de datos, principalmente en entornos
-        financieros y bancarios. Mi trayectoria combina experiencia
-        técnica, SQL, procesos ETL, validación de información y soporte
-        de sistemas productivos. Estoy orientando esta experiencia hacia
-        el análisis de datos y Business Intelligence.
-      </p>
-    </section>
-
-    <section id="skills">
-      <div class="section-label">02 / SKILLS</div>
-      <h2 class="section-title" data-i18n="skillsTitle">Tecnologías y herramientas</h2>
-
-      <div class="grid">
-        <article class="card">
-          <h3>Data Analysis</h3>
-          <p>SQL · Python · Pandas · NumPy · Excel</p>
-        </article>
-
-        <article class="card">
-          <h3>Data Visualization</h3>
-          <p>Power BI · Tableau · Matplotlib · Seaborn</p>
-        </article>
-
-        <article class="card">
-          <h3>Databases & ETL</h3>
-          <p>SQL Server · PostgreSQL · Oracle · Pentaho</p>
-        </article>
-
-        <article class="card">
-          <h3>Machine Learning</h3>
-          <p>Scikit-learn · Model Evaluation · Clustering</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="projects">
-      <div class="section-label">03 / SELECTED WORK</div>
-      <h2 class="section-title" data-i18n="projectsTitle">Proyectos destacados</h2>
-      <p class="intro" data-i18n="projectsDescription">
-        Proyectos prácticos donde aplico análisis exploratorio,
-        procesamiento de datos y técnicas de Machine Learning.
-      </p>
-
-      <div class="grid">
-        <article class="card">
-          <div class="project-number">PROJECT 01 · IN PROGRESS</div>
-          <h3>FreshMart — Customer Segmentation</h3>
-          <p data-i18n="freshmartDescription">
-            Análisis de datos transaccionales y segmentación de clientes
-            mediante metodología RFM y técnicas de clustering.
-          </p>
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">Pandas</span>
-            <span class="tag">RFM</span>
-            <span class="tag">Clustering</span>
+          <div class="nav-links" id="navLinks">
+            <a href="#about" data-i18n="navAbout">Sobre mí</a>
+            <a href="#skills" data-i18n="navSkills">Habilidades</a>
+            <a href="#projects" data-i18n="navProjects">Proyectos</a>
+            <a href="#experience" data-i18n="navExperience">Experiencia</a>
+            <a href="#contact" data-i18n="navContact">Contacto</a>
           </div>
-          <a class="project-link" href="#contact" data-i18n="projectComing">
-            Próximamente →
-          </a>
-        </article>
 
-        <article class="card">
-          <div class="project-number">PROJECT 02 · PLANNED</div>
-          <h3>Data Analysis & Visualization</h3>
-          <p data-i18n="projectTwoDescription">
-            Próximo caso práctico de análisis, visualización e
-            interpretación de datos.
-          </p>
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">EDA</span>
-            <span class="tag">Visualization</span>
+          <button
+            class="language-button"
+            id="languageToggle"
+            aria-label="Change language"
+          >
+            EN
+          </button>
+
+          <button
+            class="menu-button"
+            id="menuButton"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
+
+        </div>
+
+      </nav>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <div class="container">
+
+      <!-- ======================================
+           HERO
+      ======================================= -->
+
+      <section class="hero" id="home">
+
+        <div class="hero-content reveal">
+
+          <div class="eyebrow" data-i18n="eyebrow">
+            DATA · TECHNOLOGY · ANALYTICS
           </div>
-          <span class="project-link" data-i18n="comingSoon">En preparación</span>
-        </article>
-      </div>
-    </section>
 
-    <section id="experience">
-      <div class="section-label">04 / EXPERIENCE</div>
-      <h2 class="section-title" data-i18n="experienceTitle">Experiencia profesional</h2>
+          <h1>
+            <span data-i18n="heroLine1">
+              Transformando datos en
+            </span>
+            <br>
+            <span class="gradient" data-i18n="heroLine2">
+              información valiosa.
+            </span>
+          </h1>
 
-      <div class="timeline">
-        <div class="timeline-item">
-          <h3>BancoEstado — Émerix</h3>
-          <p data-i18n="bankExperience">
-            Validación de datos, QA, soporte productivo, monitoreo
-            de procesos batch y mantenimiento de procesos ETL.
+          <p class="hero-description" data-i18n="heroDescription">
+            Soy Cristian Acevedo, Ingeniero en Informática con más de
+            10 años de experiencia en tecnología, sistemas y manejo
+            de datos. Actualmente orientado a Data Analytics y
+            Business Intelligence.
           </p>
+
+          <div class="hero-actions">
+
+            <a
+              href="#projects"
+              class="button button-primary"
+              data-i18n="viewProjects"
+            >
+              Explorar proyectos →
+            </a>
+
+            <a
+              href="#contact"
+              class="button"
+              data-i18n="contactMe"
+            >
+              Contactar
+            </a>
+
+          </div>
+
+          <div class="hero-tags">
+            <span class="tag">SQL</span>
+            <span class="tag">Python</span>
+            <span class="tag">Data Analysis</span>
+            <span class="tag">Machine Learning</span>
+            <span class="tag">Business Intelligence</span>
+          </div>
+
         </div>
 
-        <div class="timeline-item">
-          <h3>Banco Santander — SEGESTA</h3>
-          <p data-i18n="santanderExperience">
-            Desarrollo y mantenimiento de sistemas de gestión
-            de tasaciones inmobiliarias e integraciones.
-          </p>
+
+        <!-- DATA VISUALIZATION -->
+
+        <div class="hero-visual reveal delay-2">
+
+          <div class="floating-label top">
+            DATA ANALYTICS
+          </div>
+
+          <div class="visual-card">
+
+            <div class="visual-header">
+
+              <div class="visual-title">
+                Analytical Overview
+              </div>
+
+              <div class="visual-status">
+                <span class="status-dot"></span>
+                <span>DATA INSIGHTS</span>
+              </div>
+
+            </div>
+
+
+            <div class="visual-metrics">
+
+              <div class="metric">
+                <div class="metric-label">Data Processing</div>
+                <div class="metric-value">SQL</div>
+              </div>
+
+              <div class="metric">
+                <div class="metric-label">Analytics</div>
+                <div class="metric-value">Python</div>
+              </div>
+
+              <div class="metric">
+                <div class="metric-label">Visualization</div>
+                <div class="metric-value">BI</div>
+              </div>
+
+              <div class="metric">
+                <div class="metric-label">Modeling</div>
+                <div class="metric-value">ML</div>
+              </div>
+
+            </div>
+
+
+            <div class="chart-heading">
+              DATA ANALYSIS & INSIGHTS
+            </div>
+
+            <svg
+              class="chart"
+              viewBox="0 0 360 160"
+              role="img"
+              aria-label="Decorative data visualization"
+            >
+
+              <defs>
+                <linearGradient
+                  id="chartGradient"
+                  x1="0"
+                  y1="0"
+                  x2="0"
+                  y2="1"
+                >
+                  <stop offset="0%" stop-color="#59b5ed" stop-opacity=".25"/>
+                  <stop offset="100%" stop-color="#59b5ed" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+
+              <line class="chart-grid" x1="0" y1="30" x2="360" y2="30"/>
+              <line class="chart-grid" x1="0" y1="70" x2="360" y2="70"/>
+              <line class="chart-grid" x1="0" y1="110" x2="360" y2="110"/>
+
+              <path
+                class="chart-area"
+                d="M0 120 C35 110 45 90 75 100 S125 65 155 80 S205 40 235 58 S295 20 360 35 L360 150 L0 150 Z"
+              />
+
+              <path
+                class="chart-line"
+                d="M0 120 C35 110 45 90 75 100 S125 65 155 80 S205 40 235 58 S295 20 360 35"
+              />
+
+              <circle class="chart-point" cx="75" cy="100" r="4"/>
+              <circle class="chart-point" cx="155" cy="80" r="4"/>
+              <circle class="chart-point" cx="235" cy="58" r="4"/>
+              <circle class="chart-point" cx="360" cy="35" r="4"/>
+
+              <text class="chart-label" x="0" y="158">DATA</text>
+              <text class="chart-label" x="150" y="158">ANALYSIS</text>
+              <text class="chart-label" x="315" y="158">INSIGHTS</text>
+
+            </svg>
+
+            <div class="visual-footer">
+              <span>Technology</span>
+              <span>Business Intelligence</span>
+            </div>
+
+          </div>
+
+          <div class="floating-label bottom">
+            SQL · PYTHON · BI
+          </div>
+
         </div>
 
-        <div class="timeline-item">
-          <h3>Agrosuper — Sistemas de créditos y workflow</h3>
-          <p data-i18n="agrosuperExperience">
-            Desarrollo y soporte de aplicaciones, funcionalidades
-            y procesos asociados a flujos de aprobación.
-          </p>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="contact">
-      <div class="contact">
-        <div class="section-label">05 / CONTACT</div>
-        <h2 class="section-title" data-i18n="contactTitle">
-          Conectemos.
+
+      <!-- ======================================
+           ABOUT
+      ======================================= -->
+
+      <section class="content-section" id="about">
+
+        <div class="section-label reveal">
+          01 / ABOUT
+        </div>
+
+        <h2 class="section-title reveal" data-i18n="aboutTitle">
+          Sobre mí
         </h2>
-        <p class="intro" data-i18n="contactDescription">
-          Estoy abierto a oportunidades profesionales y conversaciones
-          relacionadas con tecnología, análisis de datos y BI.
+
+        <div class="about-layout">
+
+          <p class="about-text reveal" data-i18n="aboutDescription">
+            Ingeniero en Informática con más de 10 años de experiencia
+            en TI, sistemas y manejo de datos, principalmente en entornos
+            financieros y bancarios. Mi trayectoria combina experiencia
+            técnica, SQL, procesos ETL, validación de información y
+            soporte de sistemas productivos. Estoy orientando esta
+            experiencia hacia el análisis de datos y Business Intelligence.
+          </p>
+
+          <div class="about-highlight reveal delay-2">
+
+            <h3 data-i18n="highlightTitle">
+              My professional focus
+            </h3>
+
+            <p data-i18n="highlightDescription">
+              Integrar experiencia en sistemas y gestión de datos
+              con herramientas analíticas para generar información
+              útil y apoyar la toma de decisiones.
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ======================================
+           SKILLS
+      ======================================= -->
+
+      <section class="content-section" id="skills">
+
+        <div class="section-label reveal">
+          02 / SKILLS
+        </div>
+
+        <h2 class="section-title reveal" data-i18n="skillsTitle">
+          Tecnologías y herramientas
+        </h2>
+
+        <p class="section-description reveal" data-i18n="skillsDescription">
+          Herramientas y tecnologías aplicadas a sistemas,
+          procesamiento, análisis y visualización de datos.
         </p>
 
-        <div class="actions">
-          <a class="button primary"
-             href="https://www.linkedin.com/in/cristianacevedocv/"
-             target="_blank" rel="noopener">
-            LinkedIn ↗
-          </a>
-          <a class="button" href="#home" data-i18n="backTop">Volver arriba ↑</a>
+        <div class="grid">
+
+          <article class="card reveal">
+            <div class="card-icon">⌘</div>
+            <h3>Data Analysis</h3>
+            <p>SQL · Python · Pandas · NumPy · Excel</p>
+          </article>
+
+          <article class="card reveal delay-1">
+            <div class="card-icon">▥</div>
+            <h3>Data Visualization</h3>
+            <p>Power BI · Tableau · Matplotlib · Seaborn</p>
+          </article>
+
+          <article class="card reveal delay-2">
+            <div class="card-icon">◈</div>
+            <h3>Databases & ETL</h3>
+            <p>SQL Server · PostgreSQL · Oracle · Pentaho</p>
+          </article>
+
+          <article class="card reveal delay-3">
+            <div class="card-icon">⌬</div>
+            <h3>Machine Learning</h3>
+            <p>Scikit-learn · Clustering · Model Evaluation</p>
+          </article>
+
         </div>
-      </div>
-    </section>
 
-  </div>
-</main>
+      </section>
 
-<footer>
-  <div class="container">
-    © <span id="year"></span> Cristian Acevedo · Data & Technology Portfolio
-  </div>
-</footer>
 
-<script>
-  const translations = {
-    es: {
-      navAbout: "Sobre mí",
-      navSkills: "Habilidades",
-      navProjects: "Proyectos",
-      navExperience: "Experiencia",
-      navContact: "Contacto",
-      eyebrow: "DATA · TECHNOLOGY · ANALYTICS",
-      heroLine1: "Transformando datos en",
-      heroLine2: "información valiosa.",
-      heroDescription: "Soy Cristian Acevedo, Ingeniero en Informática con experiencia en tecnología, sistemas y manejo de datos. Actualmente enfocado en Data Analytics y Business Intelligence.",
-      viewProjects: "Ver proyectos",
-      contactMe: "Contactar",
-      aboutTitle: "Sobre mí",
-      aboutDescription: "Ingeniero en Informática con más de 10 años de experiencia en TI, sistemas y manejo de datos, principalmente en entornos financieros y bancarios. Mi trayectoria combina experiencia técnica, SQL, procesos ETL, validación de información y soporte de sistemas productivos. Estoy orientando esta experiencia hacia el análisis de datos y Business Intelligence.",
-      skillsTitle: "Tecnologías y herramientas",
-      projectsTitle: "Proyectos destacados",
-      projectsDescription: "Proyectos prácticos donde aplico análisis exploratorio, procesamiento de datos y técnicas de Machine Learning.",
-      freshmartDescription: "Análisis de datos transaccionales y segmentación de clientes mediante metodología RFM y técnicas de clustering.",
-      projectComing: "Próximamente →",
-      projectTwoDescription: "Próximo caso práctico de análisis, visualización e interpretación de datos.",
-      comingSoon: "En preparación",
-      experienceTitle: "Experiencia profesional",
-      bankExperience: "Validación de datos, QA, soporte productivo, monitoreo de procesos batch y mantenimiento de procesos ETL.",
-      santanderExperience: "Desarrollo y mantenimiento de sistemas de gestión de tasaciones inmobiliarias e integraciones.",
-      agrosuperExperience: "Desarrollo y soporte de aplicaciones, funcionalidades y procesos asociados a flujos de aprobación.",
-      contactTitle: "Conectemos.",
-      contactDescription: "Estoy abierto a oportunidades profesionales y conversaciones relacionadas con tecnología, análisis de datos y BI.",
-      backTop: "Volver arriba ↑"
-    },
-    en: {
-      navAbout: "About",
-      navSkills: "Skills",
-      navProjects: "Projects",
-      navExperience: "Experience",
-      navContact: "Contact",
-      eyebrow: "DATA · TECHNOLOGY · ANALYTICS",
-      heroLine1: "Turning data into",
-      heroLine2: "meaningful insights.",
-      heroDescription: "I'm Cristian Acevedo, an IT Engineer with experience in technology, systems and data management. Currently focused on Data Analytics and Business Intelligence.",
-      viewProjects: "View projects",
-      contactMe: "Get in touch",
-      aboutTitle: "About me",
-      aboutDescription: "IT Engineer with over 10 years of experience in technology, systems and data management, primarily in financial and banking environments. My background combines technical experience, SQL, ETL processes, data validation and production systems support. I am applying this experience to Data Analytics and Business Intelligence.",
-      skillsTitle: "Technologies & tools",
-      projectsTitle: "Selected projects",
-      projectsDescription: "Practical projects involving exploratory analysis, data processing and Machine Learning techniques.",
-      freshmartDescription: "Transactional data analysis and customer segmentation using RFM methodology and clustering techniques.",
-      projectComing: "Coming soon →",
-      projectTwoDescription: "An upcoming practical case involving data analysis, visualization and interpretation.",
-      comingSoon: "In preparation",
-      experienceTitle: "Professional experience",
-      bankExperience: "Data validation, QA, production support, batch process monitoring and ETL maintenance.",
-      santanderExperience: "Development and maintenance of real estate appraisal management systems and integrations.",
-      agrosuperExperience: "Application development and support, features and approval workflow processes.",
-      contactTitle: "Let's connect.",
-      contactDescription: "Open to professional opportunities and conversations related to technology, data analytics and BI.",
-      backTop: "Back to top ↑"
+      <!-- ======================================
+           PROJECTS
+      ======================================= -->
+
+      <section class="content-section" id="projects">
+
+        <div class="section-label reveal">
+          03 / SELECTED WORK
+        </div>
+
+        <h2 class="section-title reveal" data-i18n="projectsTitle">
+          Proyectos destacados
+        </h2>
+
+        <p class="section-description reveal" data-i18n="projectsDescription">
+          Proyectos prácticos que demuestran la aplicación de
+          análisis exploratorio, procesamiento de datos y
+          técnicas de Machine Learning.
+        </p>
+
+        <div class="grid">
+
+          <article class="card project-card reveal">
+
+            <div class="project-number">
+              PROJECT 01 · IN PROGRESS
+            </div>
+
+            <h3>FreshMart — Customer Segmentation</h3>
+
+            <p data-i18n="freshmartDescription">
+              Análisis de datos transaccionales y segmentación
+              de clientes mediante metodología RFM y técnicas
+              de clustering.
+            </p>
+
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">RFM</span>
+              <span class="tag">Clustering</span>
+            </div>
+
+            <span class="project-link" data-i18n="projectComing">
+              Proyecto en desarrollo →
+            </span>
+
+          </article>
+
+
+          <article class="card project-card reveal delay-1">
+
+            <div class="project-number">
+              PROJECT 02 · PLANNED
+            </div>
+
+            <h3>Data Analysis & Visualization</h3>
+
+            <p data-i18n="projectTwoDescription">
+              Próximo caso práctico de análisis, visualización
+              e interpretación de datos.
+            </p>
+
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">EDA</span>
+              <span class="tag">Visualization</span>
+            </div>
+
+            <span class="project-link" data-i18n="comingSoon">
+              En preparación
+            </span>
+
+          </article>
+
+        </div>
+
+      </section>
+
+
+      <!-- ======================================
+           EXPERIENCE
+      ======================================= -->
+
+      <section class="content-section" id="experience">
+
+        <div class="section-label reveal">
+          04 / EXPERIENCE
+        </div>
+
+        <h2 class="section-title reveal" data-i18n="experienceTitle">
+          Experiencia profesional
+        </h2>
+
+        <div class="timeline">
+
+          <div class="timeline-item reveal">
+
+            <h3>BancoEstado — Émerix</h3>
+
+            <p data-i18n="bankExperience">
+              Validación de datos, QA, soporte productivo,
+              monitoreo de procesos batch y mantenimiento
+              de procesos ETL.
+            </p>
+
+          </div>
+
+          <div class="timeline-item reveal">
+
+            <h3>Banco Santander — SEGESTA</h3>
+
+            <p data-i18n="santanderExperience">
+              Desarrollo y mantenimiento de sistemas de gestión
+              de tasaciones inmobiliarias e integraciones.
+            </p>
+
+          </div>
+
+          <div class="timeline-item reveal">
+
+            <h3>Agrosuper — Sistemas de créditos y workflow</h3>
+
+            <p data-i18n="agrosuperExperience">
+              Desarrollo y soporte de aplicaciones, funcionalidades
+              y procesos asociados a flujos de aprobación.
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ======================================
+           CONTACT
+      ======================================= -->
+
+      <section class="content-section" id="contact">
+
+        <div class="contact-box reveal">
+
+          <div class="section-label">
+            05 / CONTACT
+          </div>
+
+          <h2 class="section-title" data-i18n="contactTitle">
+            Conectemos.
+          </h2>
+
+          <p class="section-description" data-i18n="contactDescription">
+            Estoy abierto a oportunidades profesionales y
+            conversaciones relacionadas con tecnología,
+            análisis de datos y Business Intelligence.
+          </p>
+
+          <div class="contact-links">
+
+            <a
+              class="button button-primary"
+              href="https://www.linkedin.com/in/cristianacevedocv/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn ↗
+            </a>
+
+            <a
+              class="button"
+              href="#home"
+              data-i18n="backTop"
+            >
+              Volver arriba ↑
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+
+  <!-- ======================================
+       FOOTER
+  ======================================= -->
+
+  <footer>
+
+    <div class="container footer-content">
+
+      <span>
+        © <span id="year"></span> Cristian Acevedo
+      </span>
+
+      <span data-i18n="footerText">
+        Designed with purpose · Data & Technology
+      </span>
+
+    </div>
+
+  </footer>
+
+
+  <!-- ======================================
+       JAVASCRIPT
+  ======================================= -->
+
+  <script>
+
+    /* --------------------------------------
+       01. BILINGUAL CONTENT
+    -------------------------------------- */
+
+    const translations = {
+
+      es: {
+
+        navAbout: "Sobre mí",
+        navSkills: "Habilidades",
+        navProjects: "Proyectos",
+        navExperience: "Experiencia",
+        navContact: "Contacto",
+
+        eyebrow: "DATA · TECHNOLOGY · ANALYTICS",
+
+        heroLine1: "Transformando datos en",
+        heroLine2: "información valiosa.",
+
+        heroDescription:
+          "Soy Cristian Acevedo, Ingeniero en Informática con más de 10 años de experiencia en tecnología, sistemas y manejo de datos. Actualmente orientado a Data Analytics y Business Intelligence.",
+
+        viewProjects: "Explorar proyectos →",
+        contactMe: "Contactar",
+
+        aboutTitle: "Sobre mí",
+
+        aboutDescription:
+          "Ingeniero en Informática con más de 10 años de experiencia en TI, sistemas y manejo de datos, principalmente en entornos financieros y bancarios. Mi trayectoria combina experiencia técnica, SQL, procesos ETL, validación de información y soporte de sistemas productivos. Estoy orientando esta experiencia hacia el análisis de datos y Business Intelligence.",
+
+        highlightTitle: "Mi enfoque profesional",
+
+        highlightDescription:
+          "Integrar experiencia en sistemas y gestión de datos con herramientas analíticas para generar información útil y apoyar la toma de decisiones.",
+
+        skillsTitle: "Tecnologías y herramientas",
+
+        skillsDescription:
+          "Herramientas y tecnologías aplicadas a sistemas, procesamiento, análisis y visualización de datos.",
+
+        projectsTitle: "Proyectos destacados",
+
+        projectsDescription:
+          "Proyectos prácticos que demuestran la aplicación de análisis exploratorio, procesamiento de datos y técnicas de Machine Learning.",
+
+        freshmartDescription:
+          "Análisis de datos transaccionales y segmentación de clientes mediante metodología RFM y técnicas de clustering.",
+
+        projectComing: "Proyecto en desarrollo →",
+
+        projectTwoDescription:
+          "Próximo caso práctico de análisis, visualización e interpretación de datos.",
+
+        comingSoon: "En preparación",
+
+        experienceTitle: "Experiencia profesional",
+
+        bankExperience:
+          "Validación de datos, QA, soporte productivo, monitoreo de procesos batch y mantenimiento de procesos ETL.",
+
+        santanderExperience:
+          "Desarrollo y mantenimiento de sistemas de gestión de tasaciones inmobiliarias e integraciones.",
+
+        agrosuperExperience:
+          "Desarrollo y soporte de aplicaciones, funcionalidades y procesos asociados a flujos de aprobación.",
+
+        contactTitle: "Conectemos.",
+
+        contactDescription:
+          "Estoy abierto a oportunidades profesionales y conversaciones relacionadas con tecnología, análisis de datos y Business Intelligence.",
+
+        backTop: "Volver arriba ↑",
+
+        footerText:
+          "Diseñado con propósito · Data & Technology"
+
+      },
+
+
+      en: {
+
+        navAbout: "About",
+        navSkills: "Skills",
+        navProjects: "Projects",
+        navExperience: "Experience",
+        navContact: "Contact",
+
+        eyebrow: "DATA · TECHNOLOGY · ANALYTICS",
+
+        heroLine1: "Turning data into",
+        heroLine2: "meaningful insights.",
+
+        heroDescription:
+          "I'm Cristian Acevedo, an IT Engineer with over 10 years of experience in technology, systems and data management. Currently focused on Data Analytics and Business Intelligence.",
+
+        viewProjects: "Explore projects →",
+        contactMe: "Get in touch",
+
+        aboutTitle: "About me",
+
+        aboutDescription:
+          "IT Engineer with over 10 years of experience in technology, systems and data management, primarily in financial and banking environments. My background combines technical experience, SQL, ETL processes, data validation and production systems support. I am applying this experience to Data Analytics and Business Intelligence.",
+
+        highlightTitle: "My professional focus",
+
+        highlightDescription:
+          "Combining systems and data management experience with analytical tools to generate useful information and support decision-making.",
+
+        skillsTitle: "Technologies & tools",
+
+        skillsDescription:
+          "Tools and technologies applied to systems, data processing, analysis and visualization.",
+
+        projectsTitle: "Selected projects",
+
+        projectsDescription:
+          "Practical projects demonstrating exploratory analysis, data processing and Machine Learning techniques.",
+
+        freshmartDescription:
+          "Transactional data analysis and customer segmentation using RFM methodology and clustering techniques.",
+
+        projectComing: "Project in progress →",
+
+        projectTwoDescription:
+          "An upcoming practical case involving data analysis, visualization and interpretation.",
+
+        comingSoon: "In preparation",
+
+        experienceTitle: "Professional experience",
+
+        bankExperience:
+          "Data validation, QA, production support, batch process monitoring and ETL maintenance.",
+
+        santanderExperience:
+          "Development and maintenance of real estate appraisal management systems and integrations.",
+
+        agrosuperExperience:
+          "Application development and support, features and approval workflow processes.",
+
+        contactTitle: "Let's connect.",
+
+        contactDescription:
+          "Open to professional opportunities and conversations related to technology, data analytics and Business Intelligence.",
+
+        backTop: "Back to top ↑",
+
+        footerText:
+          "Designed with purpose · Data & Technology"
+
+      }
+
+    };
+
+
+    /* --------------------------------------
+       02. LANGUAGE SWITCHER
+    -------------------------------------- */
+
+    let currentLanguage = "es";
+
+    const languageToggle =
+      document.getElementById("languageToggle");
+
+    function setLanguage(language) {
+
+      currentLanguage = language;
+
+      document.documentElement.lang = language;
+
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+
+        const key = element.dataset.i18n;
+
+        if (translations[language][key]) {
+          element.textContent = translations[language][key];
+        }
+
+      });
+
+      languageToggle.textContent =
+        language === "es" ? "EN" : "ES";
+
     }
-  };
 
-  let currentLanguage = "es";
+    languageToggle.addEventListener("click", () => {
 
-  document.getElementById("languageToggle").addEventListener("click", () => {
-    currentLanguage = currentLanguage === "es" ? "en" : "es";
-    document.documentElement.lang = currentLanguage;
+      const nextLanguage =
+        currentLanguage === "es" ? "en" : "es";
 
-    document.querySelectorAll("[data-i18n]").forEach(element => {
-      const key = element.dataset.i18n;
-      element.textContent = translations[currentLanguage][key];
+      setLanguage(nextLanguage);
+
     });
 
-    document.getElementById("languageToggle").textContent =
-      currentLanguage === "es" ? "EN" : "ES";
-  });
 
-  document.getElementById("year").textContent = new Date().getFullYear();
-</script>
+    /* --------------------------------------
+       03. MOBILE NAVIGATION
+    -------------------------------------- */
+
+    const menuButton =
+      document.getElementById("menuButton");
+
+    const navLinks =
+      document.getElementById("navLinks");
+
+    menuButton.addEventListener("click", () => {
+
+      const isOpen =
+        navLinks.classList.toggle("open");
+
+      menuButton.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
+
+      menuButton.textContent =
+        isOpen ? "×" : "☰";
+
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+
+      link.addEventListener("click", () => {
+
+        navLinks.classList.remove("open");
+
+        menuButton.setAttribute(
+          "aria-expanded",
+          "false"
+        );
+
+        menuButton.textContent = "☰";
+
+      });
+
+    });
+
+
+    /* --------------------------------------
+       04. SCROLL PROGRESS
+    -------------------------------------- */
+
+    const progress =
+      document.getElementById("scrollProgress");
+
+    function updateScrollProgress() {
+
+      const scrollable =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
+
+      const percentage =
+        scrollable > 0
+          ? (window.scrollY / scrollable) * 100
+          : 0;
+
+      progress.style.width = percentage + "%";
+
+    }
+
+    window.addEventListener(
+      "scroll",
+      updateScrollProgress,
+      { passive: true }
+    );
+
+    updateScrollProgress();
+
+
+    /* --------------------------------------
+       05. REVEAL ANIMATIONS
+    -------------------------------------- */
+
+    const revealElements =
+      document.querySelectorAll(".reveal");
+
+    const reduceMotion =
+      window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+    if ("IntersectionObserver" in window && !reduceMotion) {
+
+      const observer = new IntersectionObserver(
+        (entries, observerInstance) => {
+
+          entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+              entry.target.classList.add("visible");
+
+              observerInstance.unobserve(entry.target);
+
+            }
+
+          });
+
+        },
+        {
+          threshold: 0.12,
+          rootMargin: "0px 0px -35px 0px"
+        }
+      );
+
+      revealElements.forEach(element => {
+        observer.observe(element);
+      });
+
+    } else {
+
+      revealElements.forEach(element => {
+        element.classList.add("visible");
+      });
+
+    }
+
+
+    /* --------------------------------------
+       06. ACTIVE NAVIGATION
+    -------------------------------------- */
+
+    const sections =
+      document.querySelectorAll(
+        "main section[id]"
+      );
+
+    const navigationLinks =
+      document.querySelectorAll(
+        ".nav-links a"
+      );
+
+    if ("IntersectionObserver" in window) {
+
+      const sectionObserver = new IntersectionObserver(
+        entries => {
+
+          entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+              navigationLinks.forEach(link => {
+
+                link.classList.toggle(
+                  "active",
+                  link.getAttribute("href") ===
+                  "#" + entry.target.id
+                );
+
+              });
+
+            }
+
+          });
+
+        },
+        {
+          rootMargin: "-30% 0px -60% 0px"
+        }
+      );
+
+      sections.forEach(section => {
+        sectionObserver.observe(section);
+      });
+
+    }
+
+
+    /* --------------------------------------
+       07. FOOTER YEAR
+    -------------------------------------- */
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+  </script>
 
 </body>
 </html>
